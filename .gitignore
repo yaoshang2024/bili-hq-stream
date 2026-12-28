@@ -1,0 +1,58 @@
+# 本地凭证和导出文件
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*cookie*.txt
+*cookie*.json
+*cookie*.sqlite*
+*cookie*.csv
+*token*.txt
+*token*.json
+*.har
+*.har.gz
+*.log
+*.local
+*.local.*
+*.bak
+
+# 浏览器配置、缓存和打包产物
+User Data/
+Default/
+Profile */
+profile*/
+browser-data/
+.cache/
+work/
+outputs/
+node_modules/
+*.crx
+*.zip
+*.7z
+*.rar
+
+# 截图只提交核对过的四个演示画面，保留扩展图标
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.mp4
+*.webm
+!icons/icon16.png
+!icons/icon48.png
+!icons/icon128.png
+!docs/screenshots/video.png
+!docs/screenshots/episode.png
+!docs/screenshots/movie.png
+!docs/screenshots/settings.png
+
+# 本机编辑器和系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

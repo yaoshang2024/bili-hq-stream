@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { width: 270px; margin: 0; padding: 14px; font: 13px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; color: #18191c; background: #fff; }
+  h1 { font-size: 14px; margin: 0 0 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .state { font-size: 12px; }
+  .state.ok { color: #2e7d32; }
+  .state.warn { color: #b26a00; }
+  button { width: 100%; padding: 7px 10px; border: 1px solid #dcdfe6; background: #f6f7f8; border-radius: 6px; cursor: pointer; font-size: 13px; color: #18191c; }
+  button:hover { background: #eceef0; }
+  #movie { margin-bottom: 10px; padding: 10px; background: #f6f7f8; border-radius: 8px; }
+  #movie button { background: #e74b79; color: white; border: 0; margin: 8px 0; }
+  #movie button:disabled { background: #aaa; }
+  #edgeMovie:not([hidden]) { display: block; text-align: center; color: #007ca5; }
+  #movieNote { margin: 0; }
+  .hint { margin-top: 10px; font-size: 12px; color: #61666d; }
+  .switch { position: relative; width: 40px; height: 22px; appearance: none; -webkit-appearance: none; background: #dcdfe6; border-radius: 11px; outline: none; transition: .2s; cursor: pointer; }
+  .switch::before { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: .2s; }
+  .switch:checked { background: #fb7299; }
+  .switch:checked::before { transform: translateX(18px); }
+</style>
+</head>
+<body>
+  <h1>B站高清流切换</h1>
+  <div class="row">
+    <span>启用视频流 Cookie 替换</span>
+    <input type="checkbox" id="toggle" class="switch">
+  </div>
+  <div class="row">
+    <span>默认最高画质</span>
+    <input type="checkbox" id="autoTop" class="switch">
+  </div>
+  <div class="row">
+    <label for="vipEpisodes">大会员专享番剧 / 影视</label>
+    <input type="checkbox" id="vipEpisodes" class="switch">
+  </div>
+  <div class="row">
+    <span>Cookie 状态</span>
+    <span id="hasCookie" class="state">检测中…</span>
+  </div>
+  <div class="row">
+    <span>替换规则</span>
+    <span id="rules" class="state">检测中…</span>
+  </div>
+  <div class="row">
+    <span>账号 ID（尾号）</span>
+    <span id="accountId" class="state">—</span>
+  </div>
+  <div id="movie" hidden>
+    <div class="hint" id="movieNote"></div>
+    <button id="openMovie">用高清账号在新标签页打开本片</button>
+    <a id="edgeMovie">用 Edge 打开本片</a>
+  </div>
+  <button id="retryEpisode" hidden style="margin-bottom:8px">当前剧集重新取流</button>
+  <button id="openOptions">扫码登录 / 配置 Cookie / 测试</button>
+  <div class="hint" id="hint">打开视频页即自动生效。</div>
+  <div class="hint">默认由高清账号取流，推荐和消息仍用日常账号。</div>
+  <div class="hint" id="tabHint"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili 高清流切换（个人自用）",
+  "version": "1.5.1",
+  "description": "扫码登录你自己的高清账号，播放视频时用该账号 Cookie 请求播放器接口，播放该账号可看的高清流及大会员专享番剧、影视。仅限个人合法自用。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "cookies",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostPermissions"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://*.biligame.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.bilibili.com/bangumi/play/*"],
+      "js": ["episode.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://www.bilibili.com/video/*",
+        "*://www.bilibili.com/bangumi/play/*",
+        "*://www.bilibili.com/cheese/play/*",
+        "*://www.bilibili.com/list/*",
+        "*://player.bilibili.com/*",
+        "*://www.bilibili.com/medialist/play/*",
+        "*://www.bilibili.com/festival/*"
+      ],
+      "js": ["page-patch.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://www.bilibili.com/video/*",
+        "*://www.bilibili.com/bangumi/play/*",
+        "*://www.bilibili.com/cheese/play/*",
+        "*://www.bilibili.com/list/*",
+        "*://player.bilibili.com/*",
+        "*://www.bilibili.com/medialist/play/*",
+        "*://www.bilibili.com/festival/*"
+      ],
+      "js": ["content-bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "B站高清流切换",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Bilibili 高清流切换 —— 设置</title>
+<style>
+  body { max-width: 780px; margin: 0 auto; padding: 24px; font: 14px/1.7 "Segoe UI", "Microsoft YaHei", sans-serif; color: #18191c; background: #f6f7f8; }
+  .card { background: #fff; border: 1px solid #e3e5e7; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  p.desc { color: #61666d; margin: 0 0 14px; font-size: 13px; }
+  textarea { width: 100%; box-sizing: border-box; height: 96px; padding: 8px 10px; font: 12px/1.5 Consolas, monospace; border: 1px solid #dcdfe6; border-radius: 6px; resize: vertical; }
+  textarea:focus, input[type=text]:focus { outline: 2px solid #fb729933; border-color: #fb7299; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  input[type=text] { padding: 7px 10px; border: 1px solid #dcdfe6; border-radius: 6px; width: 340px; font-size: 13px; }
+  button { padding: 8px 18px; border: none; border-radius: 6px; background: #fb7299; color: #fff; cursor: pointer; font-size: 14px; }
+  button.secondary { background: #e3e5e7; color: #18191c; }
+  button:disabled { opacity: .6; cursor: default; }
+  .status { font-size: 13px; color: #2e7d32; margin-left: 10px; }
+  .status.warn { color: #b26a00; }
+  .result { font-size: 13px; white-space: pre-wrap; background: #f9fafb; border: 1px dashed #dcdfe6; border-radius: 6px; padding: 12px; margin-top: 12px; display: none; font-family: Consolas, "Microsoft YaHei", monospace; }
+  code { background: #f1f2f3; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  ol { padding-left: 20px; margin: 0 0 12px; }
+  li { margin: 4px 0; font-size: 13px; }
+  .toggle-row { display: flex; align-items: center; gap: 10px; }
+  .toggle-row label { cursor: pointer; font-size: 14px; }
+  .warn-text { color: #b26a00; font-size: 12px; }
+  .switch { position: relative; width: 40px; height: 22px; appearance: none; -webkit-appearance: none; background: #dcdfe6; border-radius: 11px; outline: none; transition: .2s; cursor: pointer; flex: none; }
+  .switch::before { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: .2s; }
+  .switch:checked { background: #fb7299; }
+  .switch:checked::before { transform: translateX(18px); }
+  .qr-area { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .qr-box { width: 216px; height: 216px; flex: none; background: #fff; border: 1px solid #e3e5e7; border-radius: 8px; padding: 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .qr-box svg { width: 100%; height: 100%; display: block; }
+  .qr-empty { color: #9499a0; font-size: 12px; }
+  .qr-side { flex: 1; min-width: 220px; }
+  .qr-side button { margin-top: 0; }
+  .qr-status { margin-top: 10px; font-size: 13px; color: #61666d; }
+  .qr-account { margin-top: 6px; font-size: 13px; color: #2e7d32; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Bilibili 高清流切换</h1>
+  <p class="desc">用你自己的另一个账号获取高清流，播放该账号有权观看的大会员专享番剧和影视。推荐直接扫码登录获取 Cookie。仅限个人合法自用，请勿将 Cookie 提供给他人或用于任何传播用途。</p>
+
+  <div class="card">
+    <h2>1. 扫码登录获取 Cookie（推荐）</h2>
+    <p class="desc">点击「生成二维码」，用手机哔哩哔哩 App（已登录高清/大会员账号）扫码并确认，Cookie 将自动获取、填入并启用。扫码等同于该账号在一台新设备上登录，之后可随时在 App「账号安全」中下线。</p>
+    <div class="qr-area">
+      <div id="qrBox" class="qr-box"><span class="qr-empty">二维码将显示在这里</span></div>
+      <div class="qr-side">
+        <button id="qrStart">生成二维码</button>
+        <div id="qrStatus" class="qr-status">尚未开始</div>
+        <div id="qrAccount" class="qr-account"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 启用状态</h2>
+    <div class="toggle-row">
+      <input type="checkbox" id="enabled" class="switch">
+      <label for="enabled">启用 Cookie 替换（关闭后 bilibili 恢复使用当前浏览器登录态取流）</label>
+    </div>
+    <div class="toggle-row" style="margin-top:10px">
+      <input type="checkbox" id="autoTopQuality" class="switch">
+      <label for="autoTopQuality">默认最高画质（打开视频页自动切到该视频可用的最高清晰度）</label>
+    </div>
+    <p class="desc" style="margin-top:6px">
+      播放器加载后，扩展会尝试选择菜单中的最高画质。起播时可能先显示较低档位，实际画质取决于片源和账号权益。
+    </p>
+    <div class="toggle-row" style="margin-top:10px">
+      <input type="checkbox" id="vipEpisodes" class="switch">
+      <label for="vipEpisodes">大会员专享番剧 / 影视</label>
+    </div>
+    <p class="desc" style="margin-top:6px">
+      开启后，番剧和影视用高清账号取流。首屏只给试看或无法播放时，已验证的大会员账号会自动重试一次。
+      仍在试看时，可以在弹窗重新取流。已购电影可选「用高清账号在新标签页打开本片」，
+      只在新标签页首次加载本片时使用高清账号，页头可能显示该账号。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>3. 高清账号的 Cookie</h2>
+    <p class="desc">手动方式（备用）：在<strong>已登录高清（大会员）账号</strong>的浏览器中获取：</p>
+    <ol>
+      <li>打开 <code>www.bilibili.com</code> 任意页面，按 <code>F12</code> 打开开发者工具；</li>
+      <li>切换到「网络 / Network」标签并刷新页面；</li>
+      <li>点击请求列表中任意一个 <code>api.bilibili.com</code> 域名下的请求；</li>
+      <li>在「请求标头 / Request Headers」中找到 <code>cookie:</code> 一行；</li>
+      <li>右键该行 →「复制值 / Copy value」，把整段文本粘贴到下面。</li>
+    </ol>
+    <textarea id="cookie" placeholder="buvid3=xxx; b_nut=xxx; ...; SESSDATA=xxx; bili_jct=xxx; DedeUserID=xxx; ..."></textarea>
+    <p class="warn-text">⚠ Cookie（尤其 SESSDATA）等同于账号登录凭证：保存在本机，并随匹配的请求发送给 B 站。请勿分享 Cookie 或包含它的截图。</p>
+  </div>
+
+  <div class="card">
+    <h2>4. 保存</h2>
+    <button id="save">保存设置</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <div class="card">
+    <h2>5. 连通性测试（可选）</h2>
+    <div class="row">
+      <input type="text" id="bvid" placeholder="输入 BV 号或视频链接">
+      <button id="test" class="secondary">测试</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="qrcodegen.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
